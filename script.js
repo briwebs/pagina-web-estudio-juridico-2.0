@@ -1,0 +1,1 @@
+alert("¡bienvenido al sitio web, si quieres reservar una consulta contactame por whatsapp o correo electronico!");

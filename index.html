@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Estudio Jurídico Vallejos y Asociados - Servicios legales en Derecho Civil, Laboral, Penal y Comercial.">
+  <meta name="keywords" content="abogado, estudio jurídico, derecho civil, derecho penal, Pilar, Derqui, Pacheco, Vallejos, asesoramiento legal">
+  <meta name="author" content="Estudio Jurídico Vallejos y Asociados">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <title>Estudio Jurídico Vallejos y Asociados</title>
+
+  <style>
+    :root {
+      --main-green: #02471C;
+      --dark-green: #012d13;
+      --white: #ffffff;
+      --light-green: #90ee90;
+      --overlay-black: rgba(0, 0, 0, 0.6);
+      --hover-highlight: rgba(255, 255, 255, 0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      font-family: 'Times New Roman', Times, serif;
+      color: var(--white);
+      scroll-behavior: smooth;
+      background-color: transparent;
+    }
+
+    /* HEADER / VIDEO */
+    header {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      background: transparent;
+    }
+    header video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.5);
+    }
+
+    .overlay {
+      position: absolute;
+      z-index: 1;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: 0 20px;
+      color: white;
+    }
+    .overlay h1 {
+      font-size: 5rem;
+      margin-bottom: 20px;
+      animation: fadeUp 1s ease-out forwards;
+      opacity: 0;
+    }
+    .overlay p {
+      font-size: 1.6rem;
+      animation: fadeUp 1s ease-out forwards;
+      animation-delay: 0.5s;
+      opacity: 0;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    nav {
+      position: absolute;
+      z-index: 1;
+      bottom: 30px;
+      width: 100%;
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    nav ul li a:hover { background: var(--hover-highlight); }
+
+    section { padding: 80px 20px; background-color: var(--main-green); }
+    section h2 { text-align: center; margin-bottom: 40px; font-size: 2.5rem; }
+    section p, section ul { max-width: 800px; margin: 0 auto; font-size: 1.2rem; line-height: 1.8; }
+
+    .separador {
+      height: 2px;
+      background: var(--light-green);
+      margin: 40px auto;
+      width: 60%;
+      border-radius: 2px;
+      opacity: 0.5;
+    }
+
+    .especialidades {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .especialidad {
+      background-color: var(--dark-green);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .especialidad:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .especialidad {
+      padding: 20px 30px 30px 30px; /* top, derecha, bottom, izquierda */
+    }
+    .especialidad h3 {
+      font-size: 24px;
+      text-decoration: underline;
+      font-weight: bold;
+      font-family: "Times New Roman", serif;
+      margin-top: 0;       /* Antes era 20px, lo bajamos para subir el título */
+      margin-bottom: 15px; /* Separación del párrafo debajo */
+      text-align: center;
+    }
+
+
+    footer {
+      background-color: var(--dark-green);
+      text-align: center;
+      padding: 25px;
+    }
+
+    /* ALERTA */
+    .alerta {
+      position: fixed;
+      bottom: 100px;
+      right: 20px;
+      background-color: var(--light-green);
+      color: #000;
+      padding: 15px;
+      border-radius: 12px;
+      width: 220px;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      z-index: 998;
+      line-height: 1.4;
+      animation: slideFadeIn 0.5s ease-out;
+    }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .alerta .cerrar {
+      position: absolute; top: 5px; right: 8px;
+      background: transparent; border: none; font-size: 16px; font-weight: bold; color:#000; cursor: pointer;
+    }
+
+    /* BOTONES FLOTANTES */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 60px; height: 60px;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
+    .whatsapp-float img { width: 35px; height: 35px; }
+
+    .audio-button {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background-color: var(--light-green);
+      color: var(--dark-green);
+      border: none;
+      border-radius: 50%;
+      width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      z-index: 1000;
+    }
+    .audio-button:hover { transform: scale(1.1); box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
+    .audio-button i { font-size: 24px; }
+
+    h3 {
+      font-size: 24px;
+      text-decoration: underline;
+      font-weight: bold;
+      font-family: "Times New Roman", serif;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    /* CONTACT LIST */
+    ul.contacto {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 20px; padding-left: 0; list-style: none; margin: 0 auto; max-width: 800px;
+    }
+    ul.contacto li {
+      flex: 1 1 45%; display: flex; align-items: center; gap: 15px; min-width: 280px; font-size: 1.1rem;
+    }
+    ul.contacto img { width: 36px; height: 36px; }
+    ul.contacto a { color: lightgreen; text-decoration: none; font-weight: 500; font-size: 1.1rem; }
+    ul.contacto p { margin: 0; font-size: 1rem; }
+    ul.contacto span { font-size: 1.1rem; font-weight: 500; }
+
+    /* ---------- FORMULARIO (UNIFICADO, SIN DUPLICADOS) ---------- */
+    .formulario-contacto {
+      width: 90%;
+      max-width: 900px; /* ancho mayor en desktop */
+      margin: 40px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-box {
+      background-color: var(--dark-green);
+      padding: 50px 40px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      display: grid;
+      gap: 12px;
+      margin: 0 auto;
+    }
+
+    .form-box label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--light-green);
+      font-weight: 700;
+    }
+
+    .formulario-contacto input,
+    .formulario-contacto textarea {
+      display: block;
+      width: 100%;
+      background: #fff;
+      color: #000;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.1rem;
+      border: none;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .formulario-contacto input:focus,
+    .formulario-contacto textarea:focus {
+      outline: none;
+      border: 2px solid var(--light-green);
+      box-shadow: 0 0 10px var(--light-green);
+    }
+
+    .formulario-contacto textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .btn-wrapper { display: flex; justify-content: center; }
+
+    .formulario-contacto button {
+      width: 100%;
+      max-width: 220px;
+      padding: 16px 20px;
+      font-size: 1.1rem;
+      background-color: var(--light-green);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .formulario-contacto button:hover { background-color: #76d276; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .overlay h1 { font-size: 3rem; }
+      .overlay p { font-size: 1.2rem; }
+      nav ul { flex-direction: column; gap: 15px; }
+      .formulario-contacto { width: 95%; max-width: 700px; padding: 0 10px; }
+      .form-box { padding: 40px 20px; }
+      .formulario-contacto textarea { min-height: 130px; }
+      .separador { width: 80%; }
+    }
+
+    @media (max-width: 600px) {
+      ul.contacto li { flex: 1 1 100%; justify-content: center; text-align: left; }
+    }
+   /* Ajustes en escritorio grande */
+@media (min-width: 1024px) {
+  .formulario-contacto, 
+  .form-box {
+    max-width: 1100px !important; 
+    width: 95% !important;
+  }
+}
+
+/* Ajustes móviles */
+@media (max-width: 768px) {
+  .formulario-contacto {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 15px;
+  }
+  .form-box {
+    width: 100% !important;
+    padding: 30px 15px;
+  }
+  .formulario-contacto input,
+  .formulario-contacto textarea {
+    font-size: 1rem;
+  }
+  .formulario-contacto button {
+    max-width: 100% !important;
+  }
+}
+
+
+    }
+  </style>
+</head>
+<body>
+  <!-- AUDIO BOTÓN -->
+  <button id="audio-button" class="audio-button" onclick="toggleAudio()" aria-label="Reproducir audio">
+    <i class="fas fa-volume-up"></i>
+  </button>
+
+  <!-- SoundCloud player (oculto, usado por SC.Widget) -->
+  <iframe 
+    id="sc-player"
+    width="100%" 
+    height="166" 
+    scrolling="no" 
+    frameborder="no" 
+    allow="autoplay"
+    style="display: none;"
+    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/versiontwo/chariots-of-fire-1&color=%23ff5500&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true">
+  </iframe>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const iframe = document.getElementById('sc-player');
+      const player = SC.Widget(iframe);
+      const audioButton = document.getElementById('audio-button');
+      const volumeIcon = audioButton.querySelector('i');
+      let audioPlayed = false;
+
+      function startAudio() {
+        if (!audioPlayed) {
+          try { player.play(); } catch(e) {}
+          audioPlayed = true;
+        }
+      }
+
+      function toggleAudio() {
+        startAudio();
+
+        try {
+          player.isPaused(function(paused) {
+            if (paused) {
+              player.play();
+              volumeIcon.classList.remove('fa-volume-mute');
+              volumeIcon.classList.add('fa-volume-up');
+            } else {
+              player.pause();
+              volumeIcon.classList.remove('fa-volume-up');
+              volumeIcon.classList.add('fa-volume-mute');
+            }
+          });
+        } catch(e) {
+          // en caso de error con SC.Widget
+        }
+        // oculto el botón tras usarlo (como tenías)
+        audioButton.style.display = 'none';
+        window.removeEventListener('click', startAudio);
+      }
+
+      audioButton.addEventListener('click', toggleAudio);
+      window.addEventListener('click', startAudio, { once: true });
+    });
+  </script>
+
+  <div class="alerta" id="alerta">
+    <button class="cerrar" onclick="document.getElementById('alerta').style.display='none'">×</button>
+    Contactanos por Whatsapp.
+  </div>
+
+  <header>
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.pixabay.com/video/2023/04/10/158229-816359520_tiny.mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+    </video>
+
+    <div class="overlay">
+      <h1>Estudio Jurídico Vallejos y Asociados</h1>
+      <p>Alcanzamos los mejores resultados posibles para nuestros clientes</p>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#contact">Contacto</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="especialidades">
+    <div class="separador"></div>
+    <h2>Especialidades</h2>
+    <div class="especialidades">
+      <div class="especialidad">
+        <h3>Derecho Civil y Comercial</h3>
+        <p>Accidentes de tránsito, daños y perjuicios, reclamos a compañías de seguros y defensa del usuario y del consumidor.</p>
+      </div>
+      <div class="especialidad">
+        <h3>Derecho Laboral</h3>
+        <p>Despidos, indemnizaciones, diferencias salariales, trabajo no registrado, personal doméstico, ART y accidentes de trabajo.</p>
+      </div>
+      <div class="especialidad">
+        <h3>Derecho Inmobiliario</h3>
+        <p>Redacción de contratos, fijación de alquileres y desalojos.</p>
+      </div>
+      <div class="especialidad">
+        <h3>Derecho de Familia</h3>
+        <p>Divorcios, sucesiones, alimentos y cuidado personal.</p>
+      </div>
+      <div class="especialidad">
+        <h3>Derecho Previsional</h3>
+        <p>Jubilaciones, pensiones y reajustes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="separador"></div>
+    <h2>Contacto</h2>
+
+    <form id="contact-form" class="formulario-contacto" action="https://formspree.io/f/xldwbbzv" method="POST">
+      <h3 style="text-align:center; margin-bottom: 25px;">Dejanos tu consulta</h3>
+
+      <div class="form-box">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="name" required placeholder="Tu nombre completo">
+
+        <label for="whatsapp">Número de WhatsApp</label>
+        <input type="tel" id="whatsapp" name="whatsapp" required placeholder="+54 9 11 1234-5678">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="tunombre@ejemplo.com">
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="message" rows="5" required placeholder="Escribí tu consulta..."></textarea>
+
+        <div class="btn-wrapper">
+          <button type="submit">Enviar Mensaje</button>
+        </div>
+      </div>
+      <input type="hidden" name="_subject" value="Nueva consulta desde tu web">
+      <input type="hidden" name="_autoresponse" value="Gracias por contactarnos. Te responderemos pronto.">
+    </form>
+
+    <!-- Contenedor oculto del cartel -->
+    <div id="alert-box" class="alert-box" style="display:none;">
+      <span id="alert-message"></span>
+      <button class="close-btn" onclick="closeAlert()">✖</button>
+    </div>
+
+    <style>
+    /* Estilos del cartel flotante */
+    .alert-box {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4CAF50; /* Verde por defecto (éxito) */
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 1rem;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* Botón de cerrar */
+    .alert-box .close-btn {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    /* Animación */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    </style>
+
+    <script>
+    function showAlert(message, type = "success") {
+      const alertBox = document.getElementById("alert-box");
+      const alertMessage = document.getElementById("alert-message");
+
+      // Texto del mensaje
+      alertMessage.textContent = message;
+
+      // Colores según tipo
+      if (type === "success") {
+        alertBox.style.background = "#4CAF50"; // Verde
+      } else {
+        alertBox.style.background = "#f44336"; // Rojo
+      }
+
+      // Mostrar cartel
+      alertBox.style.display = "flex";
+
+      // Ocultar automáticamente a los 5 seg
+      setTimeout(() => { alertBox.style.display = "none"; }, 5000);
+    }
+
+    function closeAlert() {
+      document.getElementById("alert-box").style.display = "none";
+    }
+
+    // Integración con el formulario
+    const form = document.getElementById("contact-form");
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        try {
+          const response = await fetch(form.action, {
+            method: form.method,
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (response.ok) {
+            showAlert("✅ Tu mensaje se envió correctamente.", "success");
+            form.reset();
+          } else {
+            showAlert("⚠️ Hubo un error al enviar. Intenta nuevamente.", "error");
+          }
+        } catch (error) {
+          showAlert("❌ Error de conexión. Intenta más tarde.", "error");
+        }
+      });
+    }
+    </script>
+
+
+    <!-- Mapa de Google (URL original completo) -->
+    <div id="ubicacion" style="margin: 40px auto; display: flex; justify-content: center;">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3288.3166418412115!2d-58.837036999999995!3d-34.494856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzTCsDI5JzQxLjUiUyA1OMKwNTAnMTMuMyJX!5e0!3m2!1ses!2sar!4v1745589856726!5m2!1ses!2sar"
+        width="100%" 
+        height="350" 
+        style="border:0; max-width: 800px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- Enlaces de contacto (tal como tenías) -->
+    <ul class="contacto">
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/128/5968/5968534.png" alt="gmail">
+        <div>
+          <p>Enviar mail para agendar una cita</p>
+          <span>Dr.marcelo.vallejos@gmail.com</span>
+        </div>
+      </li>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/128/15707/15707749.png" alt="instagram">
+        <a href="https://www.instagram.com/drmarcelovallejos" target="_blank">@drmarcelovallejos</a>
+      </li>
+      <li>
+        <img src="https://cdn-icons-png.flaticon.com/128/3670/3670051.png" alt="whatsapp">
+        <a href="https://wa.me/1166220769" target="_blank">+54 9 11 6622-0769</a>
+      </li>
+      <li>
+        <img src="https://logospng.org/download/google-maps/logo-alfinete-google-maps-256.png" alt="maps">
+        <a href="https://maps.app.goo.gl/kjEpnaAHLRYUaaTc6" target="_blank">Dirección: Presidente Derqui, Pilar</a>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Estudio Jurídico Vallejos y Asociados. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Enlace flotante WhatsApp (tal como estaba) -->
+  <a href="https://wa.me/1166220769" class="whatsapp-float" target="_blank" aria-label="Chat por WhatsApp">
+    <img src="https://cdn-icons-png.flaticon.com/128/3670/3670051.png" alt="WhatsApp">
+  </a>
+</body>
+</html>
