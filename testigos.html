@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos de testigos – Estudio Jurídico Vallejos y Asociados</title>
+<style>
+  :root{
+    --ink:#1d2430; --muted:#5b6575; --line:#d9dee6; --bg:#f4f2ee; --card:#ffffff;
+    --accent:#1f3b5a; --accent-soft:#e7edf4; --ok:#1f7a4d; --err:#b3261e; --warn-bg:#fff6e0; --warn:#8a5a00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  header{background:var(--accent);color:#fff;padding:22px 20px 26px}
+  header .wrap{max-width:680px;margin:0 auto}
+  header small{letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-size:12px}
+  header h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:24px;margin:4px 0 0}
+  main{max-width:680px;margin:-14px auto 40px;padding:0 14px}
+  .card{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 6px 24px rgba(0,0,0,.04);padding:22px 20px}
+  .progress{display:flex;gap:6px;margin:0 0 18px}
+  .progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+  .progress span.done{background:var(--ok)} .progress span.cur{background:var(--accent)}
+  .steplabel{font-size:13px;color:var(--muted);margin:-8px 0 14px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:21px;margin:0 0 6px}
+  p.lead{color:var(--muted);margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .full{grid-column:1/-1}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-weight:500;font-size:14px;margin-bottom:5px}
+  label .req{color:var(--err)} label .opt{color:var(--muted);font-weight:400}
+  input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .field.bad input,.field.bad select,.field.bad textarea{border-color:var(--err)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .errmsg{font-size:12.5px;color:var(--err);margin-top:4px;display:none}
+  .field.bad .errmsg{display:block}
+  fieldset{border:none;padding:0;margin:8px 0 0}
+  legend{font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:10px 0 10px;padding:0}
+  .note{background:var(--warn-bg);color:var(--warn);border-radius:9px;padding:10px 12px;font-size:14px;margin-top:8px;display:none}
+  .note.show{display:block}
+  .info{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14.5px;margin:0 0 16px}
+  .info ul{margin:6px 0 0;padding-left:18px}
+  .actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+  button,.btn{font:inherit;font-weight:600;border:none;border-radius:10px;padding:12px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .primary{background:var(--accent);color:#fff} .primary:hover{filter:brightness(1.1)}
+  .ghost{background:transparent;color:var(--accent);border:1.5px solid var(--line)}
+  .wa{background:#1f8f4e;color:#fff;width:100%;font-size:17px;padding:15px}
+  .topalert{display:none;background:#fdecea;color:var(--err);border-radius:9px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+  .topalert.show{display:block}
+  pre{white-space:pre-wrap;word-break:break-word;background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:14px;font:13.5px/1.5 ui-monospace,Consolas,monospace;max-height:340px;overflow:auto}
+  .stack{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .ok{color:var(--ok);font-weight:600;font-size:14px;min-height:20px}
+  .priv{display:flex;gap:10px;align-items:flex-start;background:#eaf5ee;color:#174d32;border-radius:10px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+  .priv svg{flex:none;margin-top:2px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <small>Estudio Jurídico Vallejos y Asociados</small>
+  <h1>Datos de sus testigos</h1>
+</div></header>
+
+<main>
+  <div class="card">
+    <div class="progress" id="progress"></div>
+    <div class="steplabel" id="steplabel"></div>
+    <div class="topalert" id="topalert">Revise los campos marcados en rojo para poder continuar.</div>
+    <div id="step"></div>
+    <div class="actions" id="actions"></div>
+  </div>
+  <footer>🔒 Sus datos no se almacenan en ningún servidor ni se comparten con terceros. Solo los recibe el Estudio Jurídico Vallejos y Asociados, y se borran de este dispositivo al enviarlos.</footer>
+</main>
+
+<script>
+/* ===== Configuración ===== */
+const WHATSAPP_ESTUDIO = "5491166220769"; // número con código de país, sin + ni espacios. Ej.: 5491112345678
+const CANT_TESTIGOS = 5;
+const STORE_KEY = "vallejos_testigos_v1";
+
+const PROVINCIAS = ["Buenos Aires","Ciudad Autónoma de Buenos Aires","Catamarca","Chaco","Chubut","Córdoba","Corrientes","Entre Ríos","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuquén","Río Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucumán"];
+const ESTADOS = ["Soltero/a","Casado/a","Unido/a convivencialmente","Divorciado/a","Viudo/a"];
+const RELACIONES = ["Ninguna (solo presenció el hecho)","Conocido/a","Amigo/a","Vecino/a","Compañero/a de trabajo","Familiar","Otra"];
+
+/* ===== Estado ===== */
+let data = {cliente:{nombre:"",dni:"",tel:""}, testigos:Array.from({length:CANT_TESTIGOS},()=>({}))};
+let step = 0; // 0 = cliente, 1..N = testigos, N+1 = revisión
+try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||"null"); if(s&&s.testigos&&s.testigos.length===CANT_TESTIGOS){data=s.data||s; step=s.step||0;} }catch(e){}
+function borrarLocal(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} enviado=true; }
+let enviado=false;
+function save(){ if(enviado) return; try{ localStorage.setItem(STORE_KEY, JSON.stringify({data, testigos:data.testigos, step})); }catch(e){} }
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ===== Campos de cada testigo ===== */
+const CAMPOS = [
+  {legend:"Identidad"},
+  {k:"apellido",l:"Apellido(s)",req:1,hint:"Tal como figura en el DNI."},
+  {k:"nombre",l:"Nombre(s)",req:1,hint:"Todos los nombres, como en el DNI."},
+  {k:"dni",l:"Número de DNI",req:1,type:"tel",ph:"Ej.: 26764086",hint:"Solo números, sin puntos."},
+  {k:"nac",l:"Fecha de nacimiento",req:1,type:"date"},
+  {k:"civil",l:"Estado civil",req:1,opts:ESTADOS},
+  {k:"prof",l:"Profesión u ocupación",req:1,ph:"Ej.: empleado de comercio, jubilada, docente"},
+  {legend:"Domicilio real (donde vive hoy)"},
+  {k:"calle",l:"Calle",req:1},
+  {k:"num",l:"Número",req:1,ph:"Si no tiene número, escriba S/N"},
+  {k:"depto",l:"Piso / Depto. / Lote",opt:1},
+  {k:"cp",l:"Código postal",opt:1},
+  {k:"loc",l:"Localidad / Barrio",req:1,ph:"Ej.: Presidente Derqui"},
+  {k:"partido",l:"Partido o departamento",req:1,ph:"Ej.: Pilar",hint:"En CABA, escriba la comuna o el barrio."},
+  {k:"prov",l:"Provincia",req:1,opts:PROVINCIAS,full:1},
+  {legend:"Contacto"},
+  {k:"cel",l:"Celular (con WhatsApp)",req:1,type:"tel",ph:"Ej.: 11 2345-6789"},
+  {k:"mail",l:"Correo electrónico",opt:1,type:"email"},
+  {legend:"Relación con el caso"},
+  {k:"rel",l:"¿Qué relación tiene el testigo con usted?",req:1,opts:RELACIONES,full:1},
+  {k:"relDet",l:"Indique cuál (parentesco u otra relación)",req:"cond",full:1,showIf:t=>t.rel==="Familiar"||t.rel==="Otra"},
+  {k:"otra",l:"¿Conoce, trabaja o tiene algún trato con la otra parte del juicio?",req:1,opts:["No","Sí"],full:1},
+  {k:"otraDet",l:"Explique brevemente qué relación tiene con la otra parte",req:"cond",full:1,showIf:t=>t.otra==="Sí"},
+  {k:"sabe",l:"¿Qué vio, escuchó o sabe el testigo sobre lo ocurrido?",req:1,area:1,full:1,ph:"Ej.: Estaba en la parada del colectivo y vio cuando el camión chocó al auto de la señora.",hint:"Dos o tres renglones alcanzan."}
+];
+
+function edad(f){ if(!f) return null; const d=new Date(f+"T00:00:00"); if(isNaN(d)) return null; const h=new Date(); let e=h.getFullYear()-d.getFullYear(); const m=h.getMonth()-d.getMonth(); if(m<0||(m===0&&h.getDate()<d.getDate())) e--; return e; }
+const soloDig = s => String(s||"").replace(/\D/g,"");
+const fmtDNI = s => { const d=soloDig(s); return d.replace(/\B(?=(\d{3})+(?!\d))/g,"."); };
+
+/* ===== Validación ===== */
+function validarTestigo(i){
+  const t = data.testigos[i], errs = {};
+  CAMPOS.forEach(c=>{
+    if(!c.k) return;
+    const vis = !c.showIf || c.showIf(t);
+    if(!vis) return;
+    const v = String(t[c.k]||"").trim();
+    if((c.req===1||c.req==="cond") && !v){ errs[c.k]="Este dato es obligatorio."; return; }
+  });
+  if(t.dni && !errs.dni){ const d=soloDig(t.dni); if(d.length<7||d.length>8) errs.dni="El DNI debe tener 7 u 8 números.";
+    else { const rep = data.testigos.findIndex((o,j)=>j!==i && soloDig(o.dni)===d); if(rep>-1) errs.dni=`Este DNI ya lo cargó en el testigo ${rep+1}.`;
+      else if(soloDig(data.cliente.dni)===d) errs.dni="Es su propio DNI: usted no puede ser testigo de su caso."; } }
+  if(t.nac && !errs.nac){ const e=edad(t.nac); if(e===null||e>110||e<0) errs.nac="Revise la fecha."; else if(e<14) errs.nac="Los menores de 14 años no pueden declarar como testigos."; }
+  if(t.cel && !errs.cel && soloDig(t.cel).length<8) errs.cel="Revise el número: incluya la característica.";
+  if(t.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t.mail)) errs.mail="Revise el correo.";
+  if(t.sabe && !errs.sabe && t.sabe.trim().length<20) errs.sabe="Cuéntenos un poco más (al menos una oración).";
+  return errs;
+}
+function validarCliente(){
+  const c=data.cliente, errs={};
+  if(!c.nombre.trim()) errs.nombre="Este dato es obligatorio.";
+  const d=soloDig(c.dni); if(!d) errs.dni="Este dato es obligatorio."; else if(d.length<7||d.length>8) errs.dni="El DNI debe tener 7 u 8 números.";
+  return errs;
+}
+
+/* ===== Render ===== */
+function fieldHTML(c, val, err){
+  const req = c.req ? ' <span class="req">*</span>' : (c.opt?' <span class="opt">(opcional)</span>':'');
+  let input;
+  if(c.opts) input = `<select data-k="${c.k}"><option value="">Elegir…</option>${c.opts.map(o=>`<option ${o===val?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+  else if(c.area) input = `<textarea data-k="${c.k}" placeholder="${esc(c.ph||"")}">${esc(val)}</textarea>`;
+  else input = `<input data-k="${c.k}" type="${c.type||"text"}" ${c.type==="tel"?'inputmode="numeric"':''} value="${esc(val)}" placeholder="${esc(c.ph||"")}" autocomplete="off">`;
+  return `<div class="field ${c.full?"full":""} ${err?"bad":""}" id="f_${c.k}"><label>${esc(c.l)}${req}</label>${input}${c.hint?`<div class="hint">${esc(c.hint)}</div>`:""}<div class="errmsg">${esc(err||"")}</div></div>`;
+}
+
+let showErrors=false;
+function render(){
+  const total = CANT_TESTIGOS+2;
+  $("#progress").innerHTML = Array.from({length:total},(_,i)=>`<span class="${i<step?"done":i===step?"cur":""}"></span>`).join("");
+  $("#topalert").classList.toggle("show", showErrors && hasErrors());
+  if(step===0) renderCliente();
+  else if(step<=CANT_TESTIGOS) renderTestigo(step-1);
+  else renderResumen();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function hasErrors(){ return step===0 ? Object.keys(validarCliente()).length>0 : (step<=CANT_TESTIGOS ? Object.keys(validarTestigo(step-1)).length>0 : false); }
+
+function renderCliente(){
+  $("#steplabel").textContent = "Paso 1 de "+(CANT_TESTIGOS+2)+" · Sus datos";
+  const errs = showErrors ? validarCliente() : {};
+  const c=data.cliente;
+  $("#step").innerHTML = `
+    <h2>Antes de empezar</h2>
+    <div class="priv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Sus datos son confidenciales.</b> Lo que cargue en este formulario no se guarda en ningún servidor ni se comparte con terceros: queda solo en este dispositivo mientras lo completa y lo recibe <b>únicamente el Estudio Jurídico Vallejos y Asociados</b>, cuando usted lo envía por WhatsApp. Al enviarlo, se borra automáticamente de este dispositivo.</div></div>
+    <div class="info">Vamos a pedirle los datos de <b>${CANT_TESTIGOS} testigos</b>, uno por pantalla. Para ir más rápido, tenga a mano:
+      <ul><li>El <b>DNI</b> de cada testigo (o una foto).</li><li>La <b>dirección completa</b> y el <b>celular</b> de cada testigo.</li></ul>
+      Todos los campos con <span style="color:var(--err)">*</span> son obligatorios: si falta alguno, no podrá pasar al siguiente testigo. Si cierra la página antes de enviar, lo que cargó queda guardado en este dispositivo para que pueda seguir después.</div>
+    <div class="grid">
+      ${fieldHTML({k:"nombre",l:"Su nombre y apellido",req:1,full:1}, c.nombre, errs.nombre)}
+      ${fieldHTML({k:"dni",l:"Su DNI",req:1,type:"tel",ph:"Solo números"}, c.dni, errs.dni)}
+      ${fieldHTML({k:"tel",l:"Su celular",opt:1,type:"tel"}, c.tel, errs.tel)}
+    </div>`;
+  bind(v=>{ data.cliente[v.k]=v.val; });
+  $("#actions").innerHTML = `<span></span><button class="primary" id="next">Comenzar →</button>`;
+  $("#next").onclick = ()=>advance(validarCliente());
+}
+
+function renderTestigo(i){
+  $("#steplabel").textContent = `Paso ${step+1} de ${CANT_TESTIGOS+2} · Testigo ${i+1} de ${CANT_TESTIGOS}`;
+  const t = data.testigos[i], errs = showErrors ? validarTestigo(i) : {};
+  let html = `<h2>Testigo ${i+1}</h2><p class="lead">Complete los datos de la persona tal como figuran en su DNI.</p><div class="grid">`;
+  CAMPOS.forEach(c=>{
+    if(c.legend){ html += `</div><fieldset><legend>${c.legend}</legend></fieldset><div class="grid">`; return; }
+    if(c.showIf && !c.showIf(t)) return;
+    html += fieldHTML(c, t[c.k]||"", errs[c.k]);
+  });
+  html += `</div><div class="note ${t.rel==="Familiar"?"show":""}" id="famnote">Los padres, hijos, abuelos, nietos y el cónyuge de una de las partes, en general, no pueden declarar como testigos. Si es un familiar, cárguelo igual: el estudio lo va a revisar.</div>`;
+  $("#step").innerHTML = html;
+  bind((v)=>{ const prev=t[v.k]; t[v.k]=v.val; if((v.k==="rel"||v.k==="otra") && prev!==v.val) renderTestigo(i); });
+  $("#actions").innerHTML = `<button class="ghost" id="back">← Anterior</button><button class="primary" id="next">${i+1<CANT_TESTIGOS?"Siguiente testigo →":"Revisar y enviar →"}</button>`;
+  $("#back").onclick = ()=>{ showErrors=false; step--; save(); render(); };
+  $("#next").onclick = ()=>advance(validarTestigo(i));
+}
+
+function bind(cb){
+  document.querySelectorAll("#step [data-k]").forEach(el=>{
+    const h = ()=>{ cb({k:el.dataset.k, val:el.value}); save(); if(showErrors){ const f=el.closest(".field"); }};
+    el.addEventListener("input", h); el.addEventListener("change", h);
+  });
+}
+function advance(errs){
+  if(Object.keys(errs).length){ showErrors=true; render(); const first=document.querySelector(".field.bad"); if(first){ first.scrollIntoView({behavior:"smooth",block:"center"}); const inp=first.querySelector("input,select,textarea"); inp&&inp.focus({preventScroll:true}); } return; }
+  showErrors=false; step++; save(); render();
+}
+
+/* ===== Texto final ===== */
+function domicilio(t){
+  let s = `${t.calle.trim()} ${t.num.trim()}`;
+  if(t.depto&&t.depto.trim()) s += `, ${t.depto.trim()}`;
+  s += `, ${t.loc.trim()}`;
+  if(t.prov==="Ciudad Autónoma de Buenos Aires") s += `, ${t.partido.trim()}, Ciudad Autónoma de Buenos Aires`;
+  else s += `, Partido de ${t.partido.trim()}, Provincia de ${t.prov}`;
+  if(t.cp&&t.cp.trim()) s += ` (CP ${t.cp.trim()})`;
+  return s;
+}
+function textoFinal(){
+  const c=data.cliente;
+  let s = `*DATOS DE TESTIGOS*\nCliente: ${c.nombre.trim()} – DNI ${fmtDNI(c.dni)}${c.tel?` – Cel. ${c.tel}`:""}\n\n`;
+  s += `*Para el ofrecimiento de prueba:*\n`;
+  data.testigos.forEach(t=>{ s += `- ${t.apellido.trim().toUpperCase()} ${t.nombre.trim().toUpperCase()}, DNI N° ${fmtDNI(t.dni)}, con domicilio en ${domicilio(t)}.\n`; });
+  s += `\n*Datos complementarios:*\n`;
+  data.testigos.forEach((t,i)=>{
+    const [y,m,d]=t.nac.split("-");
+    s += `\n${i+1}) ${t.apellido.trim().toUpperCase()} ${t.nombre.trim()}\n`;
+    s += `• Nacimiento: ${d}/${m}/${y} (${edad(t.nac)} años) – ${t.civil} – ${t.prof.trim()}\n`;
+    s += `• Cel.: ${t.cel.trim()}${t.mail?` – Mail: ${t.mail.trim()}`:""}\n`;
+    s += `• Relación con el cliente: ${t.rel}${t.relDet?` (${t.relDet.trim()})`:""}\n`;
+    s += `• Relación con la otra parte: ${t.otra==="Sí"?`Sí – ${t.otraDet.trim()}`:"No"}\n`;
+    s += `• Qué sabe: ${t.sabe.trim()}\n`;
+  });
+  return s;
+}
+
+function renderResumen(){
+  $("#steplabel").textContent = `Paso ${step+1} de ${CANT_TESTIGOS+2} · Revisar y enviar`;
+  const txt = textoFinal();
+  const url = (WHATSAPP_ESTUDIO ? `https://wa.me/${WHATSAPP_ESTUDIO}` : `https://wa.me/`) + `?text=${encodeURIComponent(txt)}`;
+  $("#step").innerHTML = `
+    <h2>¡Listo! Revise y envíe</h2>
+    <p class="lead">Controle que los datos estén bien. Si hay un error, vuelva con “Anterior”.</p>
+    <pre id="txt">${esc(txt)}</pre>
+    <div class="stack">
+      <a class="btn wa" id="wa" href="${url}" target="_blank" rel="noopener">Enviar al estudio por WhatsApp</a>
+      <button class="ghost" id="copy">Copiar el texto</button>
+      <div class="ok" id="okmsg"></div>
+      <div class="priv" id="borrado" style="display:none;margin:0">✔ Por su seguridad, los datos se borraron de este dispositivo. El texto sigue en pantalla hasta que cierre la página.</div>
+    </div>
+    <div class="info" style="margin-top:14px">Al tocar el botón verde se abre WhatsApp con el mensaje ya escrito${WHATSAPP_ESTUDIO?"":". Elija el chat del Estudio Vallejos"}: <b>solo tiene que tocar Enviar</b>. Si no se abre, toque “Copiar el texto” y péguelo en el chat del estudio.</div>`;
+  const avisoBorrado = ()=>{ borrarLocal(); $("#borrado").style.display="block"; };
+  $("#wa").addEventListener("click", avisoBorrado);
+  $("#copy").onclick = async ()=>{
+    avisoBorrado();
+    try{ await navigator.clipboard.writeText(txt); $("#okmsg").textContent="Texto copiado. Péguelo en el chat del estudio."; }
+    catch(e){ const r=document.createRange(); r.selectNodeContents($("#txt")); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); $("#okmsg").textContent="Mantenga presionado el texto seleccionado y elija Copiar."; }
+  };
+  $("#actions").innerHTML = `<button class="ghost" id="back">← Anterior</button><button class="ghost" id="reset">Empezar de nuevo</button>`;
+  $("#back").onclick = ()=>{ step--; save(); render(); };
+  $("#reset").onclick = ()=>{
+    const b=$("#reset"); if(b.dataset.c){ enviado=false; data={cliente:{nombre:"",dni:"",tel:""},testigos:Array.from({length:CANT_TESTIGOS},()=>({}))}; step=0; save(); render(); }
+    else { b.dataset.c=1; b.textContent="¿Seguro? Se borra todo"; }
+  };
+}
+
+render();
+</script>
+</body>
+</html>
